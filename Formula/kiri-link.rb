@@ -1,13 +1,10 @@
 class KiriLink < Formula
   desc "Host-to-Kiri-VM connector: container IPs, gateway, DNS and MCP"
   homepage "https://github.com/junjiewwang/kiri-link"
-  # Pinned source archive (no release tag yet). A release tarball will replace
-  # this once v0.1.0 is tagged; the checksum belongs to this exact commit.
-  url "https://github.com/junjiewwang/kiri-link/archive/613cdd48bdf5f315534f90fa3a67297b178ba3d7.tar.gz"
-  version "0.1.0"
-  sha256 "6659d9ce73652370653082477f0ab0695d0d8b9aedd23a0a25ea67894013b947"
+  # Build from the release's source tarball; version comes from the tag in the URL.
+  url "https://github.com/junjiewwang/kiri-link/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "e566754042cf15df26c8214fe7e10e221413dd36889c4522601f7f3d3bd199fe"
   license "MIT"
-  revision 1
 
   depends_on "go" => :build
 
