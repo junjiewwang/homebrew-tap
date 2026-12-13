@@ -43,7 +43,7 @@ class KiriLink < Formula
   end
 
   service do
-    run ["sudo", opt_bin/"kiri-link", "-config", HOMEBREW_PREFIX/"etc/kiri-link.conf"]
+    run [opt_bin/"kiri-link", "-config", HOMEBREW_PREFIX/"etc/kiri-link.conf"]
     working_dir var
     keep_alive true
     log_path var/"log/kiri-link.log"
