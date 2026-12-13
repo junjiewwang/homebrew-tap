@@ -1,5 +1,5 @@
 class KiriLink < Formula
-  desc "Host-to-Kiri-VM network companion: container IPs, cross-subnet gateway, DNS and MCP tools"
+  desc "Host-to-Kiri-VM connector: container IPs, gateway, DNS and MCP"
   homepage "https://github.com/junjiewwang/kiri-link"
   # Pinned source archive (no release tag yet). A release tarball will replace
   # this once v0.1.0 is tagged; the checksum belongs to this exact commit.
