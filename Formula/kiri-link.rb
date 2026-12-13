@@ -3,9 +3,10 @@ class KiriLink < Formula
   homepage "https://github.com/junjiewwang/kiri-link"
   # Pinned source archive (no release tag yet). A release tarball will replace
   # this once v0.1.0 is tagged; the checksum belongs to this exact commit.
-  url "https://github.com/junjiewwang/kiri-link/archive/dfdd1b9bb36407dae7a8d1ce5603e7260d5f629d.tar.gz"
+  url "https://github.com/junjiewwang/kiri-link/archive/613cdd48bdf5f315534f90fa3a67297b178ba3d7.tar.gz"
   version "0.1.0"
-  sha256 "a44a9706131e626c9f0239d28ccf8557d4de675ecc109797b4909fc12899a0ec"
+  revision 1
+  sha256 "6659d9ce73652370653082477f0ab0695d0d8b9aedd23a0a25ea67894013b947"
   license "MIT"
 
   depends_on "go" => :build
