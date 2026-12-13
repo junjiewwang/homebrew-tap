@@ -5,8 +5,8 @@ class KiriLink < Formula
   # this once v0.1.0 is tagged; the checksum belongs to this exact commit.
   url "https://github.com/junjiewwang/kiri-link/archive/613cdd48bdf5f315534f90fa3a67297b178ba3d7.tar.gz"
   version "0.1.0"
-  revision 1
   sha256 "6659d9ce73652370653082477f0ab0695d0d8b9aedd23a0a25ea67894013b947"
+  revision 1
   license "MIT"
 
   depends_on "go" => :build
