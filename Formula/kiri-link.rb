@@ -51,4 +51,8 @@ class KiriLink < Formula
     log_path var/"log/kiri-link.log"
     error_log_path var/"log/kiri-link.log"
   end
+
+  test do
+    assert_match "-config", shell_output("#{bin}/kiri-link -h 2>&1")
+  end
 end
