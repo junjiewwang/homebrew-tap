@@ -2,12 +2,12 @@ class KiriLink < Formula
   desc "Host-to-Kiri-VM connector: container IPs, gateway, DNS and MCP"
   homepage "https://github.com/junjiewwang/kiri-link"
   url on_arch_conditional(
-    arm:   "https://github.com/junjiewwang/kiri-link/releases/download/v0.1.0/kiri-link_0.1.0_darwin_arm64.tar.gz",
-    intel: "https://github.com/junjiewwang/kiri-link/releases/download/v0.1.0/kiri-link_0.1.0_darwin_amd64.tar.gz",
+    arm:   "https://github.com/junjiewwang/kiri-link/releases/download/v0.2.0/kiri-link_0.2.0_darwin_arm64.tar.gz",
+    intel: "https://github.com/junjiewwang/kiri-link/releases/download/v0.2.0/kiri-link_0.2.0_darwin_amd64.tar.gz",
   )
   sha256 on_arch_conditional(
-    arm:   "b645d8ea9dd44cb25c7043c1825989a33ae689e1224af4ed5a16984a13f23e1a",
-    intel: "4d4a5dd5b71a5a57898b335c156d53451ddcc8c276ed4f7d9683220f133827b1",
+    arm:   "ffc48fbdfede946aaed10eec9479951fe72ce8cf116b23b7b198979210965234",
+    intel: "7f38430783efaee883519c4242ba10744bae89074b046f385d5ba3defbbdcdba",
   )
   license "MIT"
 
