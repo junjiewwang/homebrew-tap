@@ -27,6 +27,7 @@ class KiriLink < Formula
       # iptables 172.17.0.0/16+172.18.0.0/16
       # container-dns docker
       # container-dns-port 53534
+      # capture on
     EOS
     etc.install "kiri-link.conf"
   end
