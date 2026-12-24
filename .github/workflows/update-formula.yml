@@ -1,10 +1,8 @@
 name: update-formula
 
-# Triggered by the kiri-link release workflow after its binaries are published.
-# workflow_dispatch is the manual replay (and the way to verify without a release).
+# Triggered by hand after a kiri-link release has published its archives.
+# No cross-repository credentials are needed: this workflow only writes here.
 on:
-  repository_dispatch:
-    types: [kiri-link-release]
   workflow_dispatch:
     inputs:
       tag:
@@ -26,10 +24,9 @@ jobs:
       - name: Resolve and validate the tag
         id: tag
         env:
-          DISPATCH_TAG: ${{ github.event.client_payload.tag }}
           INPUT_TAG: ${{ inputs.tag }}
         run: |
-          TAG="${INPUT_TAG:-${DISPATCH_TAG:-}}"
+          TAG="$INPUT_TAG"
           if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$ ]]; then
             echo "::error::expected a vX.Y.Z tag, got '$TAG'"
             exit 1

@@ -33,13 +33,13 @@ archive and its SHA-256 from `checksums.txt`. It is macOS-only
 file and `service` block. Linux archives ship `kiri-link-vm` for the VM image
 on GHCR; Windows is not a Homebrew target.
 
-The formula is synced automatically by `.github/workflows/update-formula.yml`
-on a `kiri-link-release` `repository_dispatch` event from the main project's
-release workflow. It verifies the tag, both architecture branches
-(`Homebrew::SimulateSystem`), `ruby -c`, `brew style` and `brew audit`, and
-only commits when the formula changed. `workflow_dispatch` replays it with a
-tag input. The main repo needs a `TAP_DISPATCH_TOKEN` secret (a fine-grained
-PAT limited to this tap) to send the dispatch.
+The formula is synced by hand after a release with
+`.github/workflows/update-formula.yml` (`workflow_dispatch` with a tag input):
+run `bash deploy/bump-formula.sh <tag>` in the main repo, or
+`gh workflow run update-formula.yml --repo junjiewwang/homebrew-tap --ref main -f tag=<tag>`.
+No cross-repository credentials are needed. The workflow verifies the tag,
+both architecture branches (`Homebrew::SimulateSystem`), `ruby -c`,
+`brew style` and `brew audit`, and only commits when the formula changed.
 
 Useful local checks (with `checksums.txt` from the release):
 
