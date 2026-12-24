@@ -1,0 +1,82 @@
+name: update-formula
+
+# Triggered by the kiri-link release workflow after its binaries are published.
+# workflow_dispatch is the manual replay (and the way to verify without a release).
+on:
+  repository_dispatch:
+    types: [kiri-link-release]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'kiri-link release tag (vX.Y.Z)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Resolve and validate the tag
+        id: tag
+        env:
+          DISPATCH_TAG: ${{ github.event.client_payload.tag }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          TAG="${INPUT_TAG:-${DISPATCH_TAG:-}}"
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$ ]]; then
+            echo "::error::expected a vX.Y.Z tag, got '$TAG'"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Check the release exists and fetch checksums.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          gh release view "$TAG" --repo junjiewwang/kiri-link > /dev/null
+          curl -fsSL -o checksums.txt \
+            "https://github.com/junjiewwang/kiri-link/releases/download/${TAG}/checksums.txt"
+          grep -q "_darwin_arm64.tar.gz" checksums.txt
+          grep -q "_darwin_amd64.tar.gz" checksums.txt
+
+      - name: Update the two architecture branches
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: bash script/update-formula.sh "$TAG" checksums.txt
+
+      - name: Verify both branches against checksums.txt
+        run: bash script/verify-formula.sh checksums.txt
+
+      - name: Ruby syntax, Homebrew style and audit
+        run: |
+          ruby -c Formula/kiri-link.rb
+          brew style ./Formula/kiri-link.rb
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          brew tap-new local/formula-verify
+          cp Formula/kiri-link.rb "$(brew --repository local/formula-verify)/Formula/kiri-link.rb"
+          brew trust local/formula-verify
+          brew audit local/formula-verify/kiri-link
+          brew untap local/formula-verify
+
+      - name: Commit if the formula changed
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          if git diff --quiet -- Formula/kiri-link.rb; then
+            echo "formula already at $TAG"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/kiri-link.rb
+          git commit -m "feat: sync kiri-link formula to ${TAG} darwin archives"
+          git push origin HEAD:main

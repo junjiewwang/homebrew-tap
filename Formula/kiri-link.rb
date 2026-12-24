@@ -1,18 +1,20 @@
 class KiriLink < Formula
   desc "Host-to-Kiri-VM connector: container IPs, gateway, DNS and MCP"
   homepage "https://github.com/junjiewwang/kiri-link"
-  # Build from the release's source tarball; version comes from the tag in the URL.
-  url "https://github.com/junjiewwang/kiri-link/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "e566754042cf15df26c8214fe7e10e221413dd36889c4522601f7f3d3bd199fe"
+  url on_arch_conditional(
+    arm:   "https://github.com/junjiewwang/kiri-link/releases/download/v0.1.0/kiri-link_0.1.0_darwin_arm64.tar.gz",
+    intel: "https://github.com/junjiewwang/kiri-link/releases/download/v0.1.0/kiri-link_0.1.0_darwin_amd64.tar.gz",
+  )
+  sha256 on_arch_conditional(
+    arm:   "b645d8ea9dd44cb25c7043c1825989a33ae689e1224af4ed5a16984a13f23e1a",
+    intel: "4d4a5dd5b71a5a57898b335c156d53451ddcc8c276ed4f7d9683220f133827b1",
+  )
   license "MIT"
 
-  depends_on "go" => :build
+  depends_on :macos
 
   def install
-    cd "desktop" do
-      system "go", "build", "-ldflags", "-s -w -X main.version=#{version}", "-o", "kiri-link", "."
-      bin.install "kiri-link"
-    end
+    bin.install "kiri-link"
     (buildpath/"kiri-link.conf").write <<~EOS
       # Kiri Link configuration (see https://github.com/junjiewwang/kiri-link)
       # addr 192.168.252.1/24
@@ -31,8 +33,8 @@ class KiriLink < Formula
 
   def caveats
     <<~EOS
-      Kiri Link needs a Kiri VM with UDP relay (libracoder/kiri#1329) and the
-      kiri-link-vm connector deployed there (see the project's deploy-kiri.sh).
+      Kiri Link needs Kiri 0.3.4 or newer on macOS and the kiri-link-vm
+      connector deployed in the VM (see the project's deploy-kiri.sh).
       Add the container networks to the config file, then start the root service:
         #{HOMEBREW_PREFIX}/etc/kiri-link.conf
         sudo brew services start kiri-link

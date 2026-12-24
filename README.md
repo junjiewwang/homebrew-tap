@@ -26,16 +26,27 @@ The VM-side counterpart is `ghcr.io/junjiewwang/kiri-link-vm`, deployed with
 
 ## Formula notes
 
-`Formula/kiri-link.rb` builds the host binary from a pinned source archive
-(`desktop/` Go module) with `-ldflags "-X main.version=0.1.0"`. Once a
-`v0.1.0` release with binary archives exists, the formula will switch from
-source build to the release tarball.
+`Formula/kiri-link.rb` installs the pre-built `kiri-link` binary from the
+release's darwin archives: `on_arch_conditional` picks the arm64 or amd64
+archive and its SHA-256 from `checksums.txt`. It is macOS-only
+(`depends_on :macos`), has no build dependency on Go, and keeps the config
+file and `service` block. Linux archives ship `kiri-link-vm` for the VM image
+on GHCR; Windows is not a Homebrew target.
 
-Useful checks:
+The formula is synced automatically by `.github/workflows/update-formula.yml`
+on a `kiri-link-release` `repository_dispatch` event from the main project's
+release workflow. It verifies the tag, both architecture branches
+(`Homebrew::SimulateSystem`), `ruby -c`, `brew style` and `brew audit`, and
+only commits when the formula changed. `workflow_dispatch` replays it with a
+tag input. The main repo needs a `TAP_DISPATCH_TOKEN` secret (a fine-grained
+PAT limited to this tap) to send the dispatch.
+
+Useful local checks (with `checksums.txt` from the release):
 
 ```bash
-brew audit --formula ./Formula/kiri-link.rb
-brew install --build-from-source ./Formula/kiri-link.rb
+bash script/update-formula.sh v0.1.0 checksums.txt
+bash script/verify-formula.sh checksums.txt
+brew style ./Formula/kiri-link.rb
 brew services info kiri-link
 ```
 
