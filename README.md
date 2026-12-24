@@ -44,7 +44,7 @@ both architecture branches (`Homebrew::SimulateSystem`), `ruby -c`,
 Useful local checks (with `checksums.txt` from the release):
 
 ```bash
-bash script/update-formula.sh v0.1.0 checksums.txt
+bash script/update-formula.sh v0.2.0 checksums.txt
 bash script/verify-formula.sh checksums.txt
 brew style ./Formula/kiri-link.rb
 brew services info kiri-link
